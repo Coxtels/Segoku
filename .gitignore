@@ -1,0 +1,5 @@
+node_modules/
+.env
+uploads/menus/*
+!uploads/menus/.gitkeep
+*.log

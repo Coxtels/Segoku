@@ -1,0 +1,18 @@
+{
+  "name": "segoku-catering",
+  "version": "1.0.0",
+  "description": "Landing page, kalkulator katering WhatsApp, API Node.js + PostgreSQL, dan Admin Panel untuk Segoku Catering",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "db:schema": "psql -d db_segoku -v ON_ERROR_STOP=1 -f database/schema.sql",
+    "db:seed": "psql -d db_segoku -v ON_ERROR_STOP=1 -f database/seed.sql"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "pg": "^8.13.3"
+  }
+}
