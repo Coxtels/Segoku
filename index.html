@@ -22,12 +22,12 @@
 
   <!-- Header & Navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-culinary-border">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[4.5rem] py-3 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
         <img
           src="assets/img/logo.svg"
           alt="Logo Segoku Catering"
-          class="w-10 h-10 rounded-lg object-contain shadow-xs shrink-0"
+          class="w-10 h-10 rounded-lg object-contain shrink-0"
         />
         <div>
           <span id="brand-name-header" class="block font-extrabold text-lg text-culinary-dark leading-tight group-hover:text-brand-700 transition-colors">
@@ -107,26 +107,17 @@
             </a>
             <a
               href="#katalog"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-base font-bold bg-white hover:bg-stone-50 text-culinary-dark border border-culinary-border shadow-xs transition-colors text-center touch-target"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-base font-bold bg-white hover:bg-stone-50 text-culinary-dark border border-culinary-control transition-colors text-center touch-target"
             >
               Lihat Daftar Menu
             </a>
           </div>
 
           <!-- Tiga Poin Sorotan Dinamis -->
-          <div class="mt-8 pt-6 border-t border-culinary-border/80 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-semibold text-culinary-dark">
-            <span id="hero-starting-price" class="inline-flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-brand-700" aria-hidden="true"></span>
-              Mulai Rp 15.000
-            </span>
-            <span id="hero-min-order" class="inline-flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-brand-700" aria-hidden="true"></span>
-              Pesan Minimal H-1
-            </span>
-            <span id="hero-delivery-promo" class="inline-flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-brand-700" aria-hidden="true"></span>
-              Free Ongkir untuk pesanan > 50 pax
-            </span>
+          <div class="mt-8 pt-6 border-t border-culinary-border/80 flex flex-wrap items-center gap-y-2 text-xs sm:text-sm font-semibold text-culinary-dark">
+            <span id="hero-starting-price" class="pr-4 sm:pr-5">Mulai Rp 15.000</span>
+            <span id="hero-min-order" class="sm:border-l sm:border-culinary-control/60 sm:pl-5 pr-4 sm:pr-5">Pesan Minimal H-1</span>
+            <span id="hero-delivery-promo" class="sm:border-l sm:border-culinary-control/60 sm:pl-5">Free Ongkir untuk pesanan &gt; 50 pax</span>
           </div>
 
         </div>
@@ -145,13 +136,13 @@
           </div>
 
           <!-- Category Pill Buttons -->
-          <div id="category-tabs-container" class="flex items-center gap-1.5 p-1 bg-stone-100/90 rounded-xl border border-culinary-border overflow-x-auto max-w-full" role="tablist" aria-label="Filter Kategori Menu">
+          <div id="category-tabs-container" class="flex items-center gap-1.5 p-1 bg-stone-100/90 rounded-xl border border-culinary-control/60 overflow-x-auto max-w-full" role="tablist" aria-label="Filter Kategori Menu">
             <button
               type="button"
               role="tab"
               aria-selected="true"
               data-category="all"
-              class="category-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-700 text-white shadow-xs touch-target"
+              class="category-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-700 text-white touch-target"
             >
               Semua Menu
             </button>
@@ -185,11 +176,26 @@
           </div>
         </div>
 
+        <!-- API Error State Banner (Hidden unless fetch fails) -->
+        <div id="catalog-error-banner" class="hidden mb-6 p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="alert">
+          <div class="text-sm">
+            <p class="font-bold">Gagal memuat katalog terbaru dari server.</p>
+            <p class="text-xs text-rose-900 mt-0.5">Saat ini ditampilkan data cadangan. Klik muat ulang untuk menyinkronkan harga dan menu terbaru.</p>
+          </div>
+          <button
+            type="button"
+            id="btn-retry-catalog"
+            class="px-4 py-2 rounded-lg bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold shrink-0 touch-target"
+          >
+            Coba Muat Ulang
+          </button>
+        </div>
+
         <!-- Dynamic Menu Cards Container (Populated via JS) -->
         <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
           <!-- Loading skeleton state -->
           <div class="col-span-full py-16 text-center text-culinary-muted">
-            <div class="inline-block w-8 h-8 border-3 border-brand-700 border-t-transparent rounded-full animate-spin mb-3"></div>
+            <div class="inline-block w-8 h-8 border-4 border-brand-700 border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div>
             <p class="text-sm font-medium">Memuat katalog menu...</p>
           </div>
         </div>
@@ -223,7 +229,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Form Configuration (Left side, 7 cols) -->
-          <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-2xl border border-culinary-border shadow-xs space-y-6">
+          <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-2xl border border-culinary-border space-y-6">
             <h3 class="text-lg font-bold text-culinary-dark pb-3 border-b border-culinary-border flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-900 text-xs font-extrabold flex items-center justify-center">1</span>
               Rincian Kebutuhan Acara
@@ -236,7 +242,7 @@
               </label>
               <select
                 id="select-menu"
-                class="w-full px-3.5 py-2.5 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target transition-colors"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target transition-colors"
               >
                 <!-- Dynamically populated from JS -->
               </select>
@@ -258,7 +264,7 @@
                   type="button"
                   id="btn-decrease-pax"
                   aria-label="Kurangi 5 pax"
-                  class="px-3.5 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3.5 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   -5
                 </button>
@@ -266,7 +272,7 @@
                   type="button"
                   id="btn-minus-one"
                   aria-label="Kurangi 1 pax"
-                  class="px-3 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   -1
                 </button>
@@ -276,13 +282,13 @@
                   min="15"
                   step="1"
                   value="25"
-                  class="flex-1 text-center font-bold text-lg px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                  class="flex-1 text-center font-bold text-lg px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                 />
                 <button
                   type="button"
                   id="btn-plus-one"
                   aria-label="Tambah 1 pax"
-                  class="px-3 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   +1
                 </button>
@@ -290,7 +296,7 @@
                   type="button"
                   id="btn-increase-pax"
                   aria-label="Tambah 5 pax"
-                  class="px-3.5 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3.5 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   +5
                 </button>
@@ -333,7 +339,7 @@
                     id="input-customer-name"
                     autocomplete="name"
                     placeholder="Contoh: Nama Anda atau nama kantor"
-                    class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                     required
                   />
                 </div>
@@ -346,7 +352,7 @@
                     id="input-customer-phone"
                     autocomplete="tel"
                     placeholder="Contoh: 081234567890"
-                    class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                     required
                   />
                   <span class="block text-[11px] text-culinary-muted mt-1">Tanpa perlu bikin akun, hanya untuk konfirmasi pesanan.</span>
@@ -361,7 +367,7 @@
                   <input
                     type="date"
                     id="input-date"
-                    class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                     required
                   />
                   <span class="block text-[11px] text-culinary-muted mt-1">Disarankan pemesanan minimal H-1.</span>
@@ -372,7 +378,7 @@
                   </label>
                   <select
                     id="input-time"
-                    class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                   >
                     <option value="07.00 WIB (Sarapan)">07.00 WIB (Sarapan)</option>
                     <option value="09.30 WIB (Coffee Break Pagi)">09.30 WIB (Coffee Break Pagi)</option>
@@ -392,7 +398,7 @@
                   id="input-address"
                   rows="2"
                   placeholder="Nama gedung/kantor/perumahan, lantai, jalan, nomor, dan patokan..."
-                  class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
+                  class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
                 ></textarea>
               </div>
 
@@ -404,7 +410,7 @@
                   type="text"
                   id="input-notes"
                   placeholder="Misal: Sambal tolong dipisah, sendok dan tisu dibuat 2 paket"
-                  class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
+                  class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                 />
               </div>
             </div>
@@ -654,7 +660,7 @@
       </div>
       <a
         href="#kalkulator"
-        class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs touch-target transition-colors"
+        class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white touch-target transition-colors"
       >
         Lanjut Pesan
       </a>

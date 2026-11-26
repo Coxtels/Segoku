@@ -15,6 +15,7 @@ tailwind.config = {
           surface: '#fcfbf7',
           card: '#ffffff',
           border: '#e7e3da',
+          control: '#8a8279',
           dark: '#1c1917',
           muted: '#57534e',
         },

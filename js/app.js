@@ -55,15 +55,9 @@ function applySiteSettings() {
 
     if (elHeadline && hero.headline) elHeadline.textContent = hero.headline;
     if (elSub && hero.subheadline) elSub.textContent = hero.subheadline;
-    if (elStart && hero.starting_price_text) {
-      elStart.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand-700" aria-hidden="true"></span>${escapeHtml(hero.starting_price_text)}`;
-    }
-    if (elMin && hero.min_order_notice) {
-      elMin.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand-700" aria-hidden="true"></span>${escapeHtml(hero.min_order_notice)}`;
-    }
-    if (elPromo && hero.delivery_promo) {
-      elPromo.innerHTML = `<span class="w-2 h-2 rounded-full bg-brand-700" aria-hidden="true"></span>${escapeHtml(hero.delivery_promo)}`;
-    }
+    if (elStart && hero.starting_price_text) elStart.textContent = hero.starting_price_text;
+    if (elMin && hero.min_order_notice) elMin.textContent = hero.min_order_notice;
+    if (elPromo && hero.delivery_promo) elPromo.textContent = hero.delivery_promo;
 
     if (elBadges && Array.isArray(hero.trust_badges) && hero.trust_badges.length > 0) {
       const toneMap = {
@@ -101,7 +95,7 @@ function renderCategoryTabs() {
           onclick="filterMenu('${escapeHtml(cat.slug)}')"
           class="category-filter-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all touch-target ${
             isActive
-              ? 'bg-brand-700 text-white shadow-xs'
+              ? 'bg-brand-700 text-white'
               : 'text-culinary-muted hover:text-culinary-dark'
           }"
         >
@@ -158,7 +152,7 @@ function renderMenuCatalogue(category = 'all') {
       return `
       <article class="bg-white rounded-2xl border ${
         isSelected ? 'border-brand-700 ring-2 ring-brand-700/20' : 'border-culinary-border'
-      } shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group">
+      } hover:border-culinary-control transition-all flex flex-col overflow-hidden group">
         <div class="relative h-48 w-full bg-stone-100 overflow-hidden">
           <img
             src="${escapeHtml(menu.image_url)}"
@@ -167,7 +161,7 @@ function renderMenuCatalogue(category = 'all') {
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80';"
           />
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 text-culinary-dark shadow-xs">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 text-culinary-dark">
             ${escapeHtml(categoryLabel)}
           </span>
           <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-900/85 text-white">
@@ -206,7 +200,7 @@ function renderMenuCatalogue(category = 'all') {
                 isSelected
                   ? 'bg-emerald-700 text-white'
                   : 'bg-brand-700 hover:bg-brand-800 text-white'
-              } shadow-xs">
+              }">
               ${isSelected ? 'Menu Terpilih' : 'Pilih Menu & Hitung'}
             </button>
           </div>
@@ -270,10 +264,16 @@ function filterMenu(category) {
 }
 
 async function initLandingPage() {
+  const errBanner = document.getElementById('catalog-error-banner');
+  if (errBanner) errBanner.classList.add('hidden');
+
   try {
     await loadCateringDataFromApi();
   } catch (err) {
     console.warn('[Segoku] Menggunakan data fallback lokal:', err.message);
+    if (errBanner && window.location.protocol !== 'file:') {
+      errBanner.classList.remove('hidden');
+    }
   }
 
   applySiteSettings();
@@ -372,6 +372,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnWhatsApp = document.getElementById('btn-whatsapp-order');
   if (btnWhatsApp) {
     btnWhatsApp.addEventListener('click', handleWhatsAppOrder);
+  }
+
+  const btnRetryCatalog = document.getElementById('btn-retry-catalog');
+  if (btnRetryCatalog) {
+    btnRetryCatalog.addEventListener('click', () => {
+      const grid = document.getElementById('menu-grid');
+      if (grid) {
+        grid.innerHTML =
+          '<div class="col-span-full py-12 text-center text-culinary-muted"><div class="inline-block w-8 h-8 border-4 border-brand-700 border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div><p class="text-sm font-medium">Memuat ulang katalog menu...</p></div>';
+      }
+      initLandingPage();
+    });
   }
 
   initLandingPage();

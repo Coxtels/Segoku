@@ -80,7 +80,7 @@ function renderAddons() {
       const isChecked = window.selectedAddonIds.has(addonKey);
       return `
       <label class="flex items-center justify-between p-3 rounded-xl border ${
-        isChecked ? 'border-brand-700 bg-brand-50/50' : 'border-culinary-border bg-white'
+        isChecked ? 'border-brand-700 bg-brand-50/50' : 'border-culinary-control/75 bg-white'
       } hover:bg-stone-50 cursor-pointer transition-colors touch-target">
         <div class="flex items-center gap-3">
           <input
@@ -88,7 +88,7 @@ function renderAddons() {
             value="${escapeHtml(addonKey)}"
             ${isChecked ? 'checked' : ''}
             onchange="toggleAddon('${escapeHtml(addonKey)}')"
-            class="w-4 h-4 rounded text-brand-700 focus:ring-brand-700 border-culinary-border"
+            class="w-4 h-4 rounded text-brand-700 focus:ring-brand-700 border-culinary-control"
           />
           <span class="text-sm font-medium text-culinary-dark">${escapeHtml(addon.name)}</span>
         </div>

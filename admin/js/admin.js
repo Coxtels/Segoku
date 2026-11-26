@@ -109,16 +109,67 @@ async function apiFetch(url, options = {}) {
 }
 
 // =============================================================================
-// Navigation, Drawer & Modals
+// Navigation, Drawer, Focus Trap & Accessible Modals (R-32, R-31)
 // =============================================================================
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const focusStack = [];
+let activeOverlayEl = null;
+let confirmResolver = null;
+
+function getFocusableElements(container) {
+  return [...container.querySelectorAll(FOCUSABLE_SELECTOR)].filter(
+    (el) => el.offsetParent !== null
+  );
+}
+
+function activateOverlayFocus(overlayEl, preferredFocusEl = null) {
+  focusStack.push(document.activeElement);
+  activeOverlayEl = overlayEl;
+  requestAnimationFrame(() => {
+    const target = preferredFocusEl || getFocusableElements(overlayEl)[0];
+    if (target && typeof target.focus === 'function') {
+      target.focus();
+    }
+  });
+}
+
+function restoreOverlayFocus() {
+  activeOverlayEl = null;
+  const previous = focusStack.pop();
+  if (previous && typeof previous.focus === 'function' && document.contains(previous)) {
+    previous.focus();
+  }
+}
+
+function handleFocusTrapKeydown(e) {
+  if (e.key !== 'Tab' || !activeOverlayEl) return;
+  const focusables = getFocusableElements(activeOverlayEl);
+  if (focusables.length === 0) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
 
 function closeDrawer() {
   const sidebar = document.getElementById('admin-sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
   const btn = document.getElementById('btn-open-drawer');
+  const wasOpen = !backdrop.classList.contains('hidden');
   sidebar.classList.add('-translate-x-full');
   backdrop.classList.add('hidden');
   if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (wasOpen && activeOverlayEl === sidebar) {
+    restoreOverlayFocus();
+  }
 }
 
 function openDrawer() {
@@ -128,21 +179,44 @@ function openDrawer() {
   sidebar.classList.remove('-translate-x-full');
   backdrop.classList.remove('hidden');
   if (btn) btn.setAttribute('aria-expanded', 'true');
+  activateOverlayFocus(sidebar, document.getElementById('btn-close-drawer'));
 }
 
-function openModal(id) {
+function openModal(id, preferredFocusEl = null) {
   const el = document.getElementById(id);
-  if (el) el.classList.remove('hidden');
+  if (!el) return;
+  el.classList.remove('hidden');
+  activateOverlayFocus(el, preferredFocusEl);
 }
 
 function closeModal(id) {
   const el = document.getElementById(id);
-  if (el) el.classList.add('hidden');
+  if (!el || el.classList.contains('hidden')) return;
+  el.classList.add('hidden');
+  if (id === 'modal-confirm' && confirmResolver) {
+    const resolve = confirmResolver;
+    confirmResolver = null;
+    resolve(false);
+  }
+  if (activeOverlayEl === el) {
+    restoreOverlayFocus();
+  }
 }
 
 function closeAllModals() {
-  ['modal-menu', 'modal-addons', 'modal-order'].forEach(closeModal);
+  ['modal-confirm', 'modal-menu', 'modal-addons', 'modal-order'].forEach(closeModal);
   closeDrawer();
+}
+
+function askConfirm({ title = 'Konfirmasi Hapus', message = '', confirmLabel = 'Ya, Hapus' }) {
+  return new Promise((resolve) => {
+    confirmResolver = resolve;
+    document.getElementById('modal-confirm-title').textContent = title;
+    document.getElementById('modal-confirm-desc').textContent = message;
+    const okBtn = document.getElementById('btn-confirm-ok');
+    okBtn.textContent = confirmLabel;
+    openModal('modal-confirm', document.getElementById('btn-confirm-cancel'));
+  });
 }
 
 function switchTab(tabName) {
@@ -278,7 +352,7 @@ function renderOrdersList() {
               <select
                 id="status-select-${order.id}"
                 data-order-status-id="${order.id}"
-                class="order-status-select px-3 py-2 rounded-lg border border-culinary-border text-xs font-bold bg-white text-culinary-dark touch-target"
+                class="order-status-select px-3 py-2 rounded-lg border border-culinary-control text-xs font-bold bg-white text-culinary-dark touch-target"
               >
                 ${Object.entries(STATUS_META)
                   .map(
@@ -290,7 +364,7 @@ function renderOrdersList() {
               <button
                 type="button"
                 data-view-order-id="${order.id}"
-                class="btn-view-order px-3.5 py-2 rounded-lg border border-culinary-border text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target"
+                class="btn-view-order px-3.5 py-2 rounded-lg border border-culinary-control text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target"
               >
                 Detail &amp; Catatan
               </button>
@@ -373,10 +447,10 @@ function openOrderDetailModal(order) {
         <label for="detail-admin-notes" class="block text-xs font-bold text-culinary-dark mb-1">
           Catatan Internal Dapur / Status DP
         </label>
-        <textarea id="detail-admin-notes" rows="3" placeholder="Misal: DP 50% diterima via BCA, kurir Pak Hendra..." class="w-full px-3 py-2 rounded-lg border border-culinary-border text-sm">${esc(order.admin_notes || '')}</textarea>
+        <textarea id="detail-admin-notes" rows="3" placeholder="Misal: DP 50% diterima via BCA, kurir Pak Hendra..." class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm">${esc(order.admin_notes || '')}</textarea>
       </div>
       <div class="flex justify-end gap-2">
-        <button type="button" data-close-modal="modal-order" class="px-4 py-2 rounded-lg border border-culinary-border text-xs font-bold touch-target">Tutup</button>
+        <button type="button" data-close-modal="modal-order" class="px-4 py-2 rounded-lg border border-culinary-control text-xs font-bold touch-target">Tutup</button>
         <button type="submit" class="px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold touch-target">Simpan Catatan</button>
       </div>
     </form>
@@ -541,16 +615,16 @@ function renderMenusList() {
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0 w-full md:w-auto">
-          <button type="button" data-action="addons" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-culinary-border text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target">
+          <button type="button" data-action="addons" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-culinary-control text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target">
             Add-ons (${m.addons.length})
           </button>
-          <button type="button" data-action="edit" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-culinary-border text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target">
+          <button type="button" data-action="edit" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-culinary-control text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target">
             Ubah
           </button>
-          <button type="button" data-action="toggle" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-culinary-border text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target">
+          <button type="button" data-action="toggle" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-culinary-control text-xs font-bold text-culinary-dark hover:bg-stone-50 touch-target">
             ${m.is_active ? 'Nonaktifkan' : 'Aktifkan'}
           </button>
-          <button type="button" data-action="delete" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-rose-200 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">
+          <button type="button" data-action="delete" data-id="${m.id}" class="menu-action-btn px-3 py-2 rounded-lg border border-rose-600 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">
             Hapus
           </button>
         </div>
@@ -578,7 +652,12 @@ function renderMenusList() {
           showToast(err.message, 'error');
         }
       } else if (action === 'delete') {
-        if (!confirm(`Hapus permanen menu "${menu.name}"? Riwayat pesanan lama tetap aman.`)) return;
+        const ok = await askConfirm({
+          title: 'Hapus Paket Menu',
+          message: `Hapus permanen menu "${menu.name}"? Riwayat pesanan lama tetap tersimpan aman di database.`,
+          confirmLabel: 'Hapus Menu',
+        });
+        if (!ok) return;
         try {
           await apiFetch(`/api/admin/menus/${id}`, { method: 'DELETE' });
           showToast('Menu berhasil dihapus.');
@@ -648,7 +727,7 @@ function renderModalAddonsList(menu) {
         <button
           type="button"
           data-delete-addon="${a.id}"
-          class="btn-delete-addon px-3 py-1.5 rounded-lg border border-rose-200 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target"
+          class="btn-delete-addon px-3 py-1.5 rounded-lg border border-rose-600 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target"
         >
           Hapus
         </button>
@@ -660,7 +739,12 @@ function renderModalAddonsList(menu) {
   listEl.querySelectorAll('.btn-delete-addon').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const addonId = btn.dataset.deleteAddon;
-      if (!confirm('Hapus opsi add-on ini?')) return;
+      const ok = await askConfirm({
+        title: 'Hapus Opsi Add-on',
+        message: 'Hapus opsi pelengkap ini dari paket menu terpilih?',
+        confirmLabel: 'Hapus Add-on',
+      });
+      if (!ok) return;
       try {
         await apiFetch(`/api/admin/addons/${addonId}`, { method: 'DELETE' });
         showToast('Add-on dihapus.');
@@ -706,8 +790,8 @@ async function loadCategories() {
               <span class="text-xs text-culinary-muted">${c.menu_count} menu • urutan ${c.sort_order}</span>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" data-edit-cat="${c.id}" class="btn-edit-cat px-3 py-1.5 rounded-lg border border-culinary-border text-xs font-bold hover:bg-stone-50 touch-target">Ubah</button>
-              <button type="button" data-del-cat="${c.id}" class="btn-del-cat px-3 py-1.5 rounded-lg border border-rose-200 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">Hapus</button>
+              <button type="button" data-edit-cat="${c.id}" class="btn-edit-cat px-3 py-1.5 rounded-lg border border-culinary-control text-xs font-bold hover:bg-stone-50 touch-target">Ubah</button>
+              <button type="button" data-del-cat="${c.id}" class="btn-del-cat px-3 py-1.5 rounded-lg border border-rose-600 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">Hapus</button>
             </div>
           </div>
         `
@@ -732,7 +816,12 @@ async function loadCategories() {
 
     container.querySelectorAll('.btn-del-cat').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!confirm('Hapus kategori ini?')) return;
+        const ok = await askConfirm({
+          title: 'Hapus Kategori',
+          message: 'Hapus kategori menu ini? Kategori yang masih dipakai paket menu tidak dapat dihapus.',
+          confirmLabel: 'Hapus Kategori',
+        });
+        if (!ok) return;
         try {
           await apiFetch(`/api/admin/categories/${btn.dataset.delCat}`, { method: 'DELETE' });
           showToast('Kategori berhasil dihapus.');
@@ -789,8 +878,8 @@ async function loadTimeslots() {
               <span class="text-xs text-culinary-muted">Urutan ${s.sort_order}${s.arrival_time ? ` • Jam ${s.arrival_time.slice(0, 5)}` : ''}</span>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" data-edit-slot="${s.id}" class="btn-edit-slot px-3 py-1.5 rounded-lg border border-culinary-border text-xs font-bold hover:bg-stone-50 touch-target">Ubah</button>
-              <button type="button" data-del-slot="${s.id}" class="btn-del-slot px-3 py-1.5 rounded-lg border border-rose-200 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">Hapus</button>
+              <button type="button" data-edit-slot="${s.id}" class="btn-edit-slot px-3 py-1.5 rounded-lg border border-culinary-control text-xs font-bold hover:bg-stone-50 touch-target">Ubah</button>
+              <button type="button" data-del-slot="${s.id}" class="btn-del-slot px-3 py-1.5 rounded-lg border border-rose-600 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">Hapus</button>
             </div>
           </div>
         `
@@ -816,7 +905,12 @@ async function loadTimeslots() {
 
     container.querySelectorAll('.btn-del-slot').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!confirm('Hapus jadwal pengantaran ini?')) return;
+        const ok = await askConfirm({
+          title: 'Hapus Slot Jam Pengantaran',
+          message: 'Hapus jadwal pengantaran ini dari pilihan kalkulator pembeli?',
+          confirmLabel: 'Hapus Jadwal',
+        });
+        if (!ok) return;
         try {
           await apiFetch(`/api/admin/timeslots/${btn.dataset.delSlot}`, { method: 'DELETE' });
           showToast('Slot jam dihapus.');
@@ -851,22 +945,33 @@ function addBadgeRow(label = '', tone = 'stone') {
   const row = document.createElement('div');
   row.className = 'badge-row flex flex-col sm:flex-row gap-2';
   row.innerHTML = `
-    <input type="text" class="badge-label-input flex-1 px-3 py-2 rounded-lg border border-culinary-border text-sm touch-target" placeholder="Misal: 100% Halal" value="${esc(label)}" />
-    <select class="badge-tone-select px-3 py-2 rounded-lg border border-culinary-border text-sm bg-white touch-target">
+    <input type="text" class="badge-label-input flex-1 px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" placeholder="Misal: 100% Halal" value="${esc(label)}" />
+    <select class="badge-tone-select px-3 py-2 rounded-lg border border-culinary-control text-sm bg-white touch-target">
       <option value="emerald" ${tone === 'emerald' ? 'selected' : ''}>Hijau (Halal)</option>
       <option value="amber" ${tone === 'amber' ? 'selected' : ''}>Hangat (Dapur)</option>
       <option value="stone" ${tone === 'stone' ? 'selected' : ''}>Netral (Garansi)</option>
     </select>
-    <button type="button" class="btn-remove-badge px-3 py-2 rounded-lg border border-rose-200 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">Hapus</button>
+    <button type="button" class="btn-remove-badge px-3 py-2 rounded-lg border border-rose-600 text-xs font-bold text-rose-800 hover:bg-rose-50 touch-target">Hapus</button>
   `;
   row.querySelector('.btn-remove-badge').addEventListener('click', () => row.remove());
   editor.appendChild(row);
 }
 
 async function loadSettings() {
+  const banner = document.getElementById('settings-status-banner');
+  const form = document.getElementById('settings-form');
+  if (banner) {
+    banner.className = 'p-4 rounded-xl border border-culinary-border bg-white text-sm text-culinary-muted';
+    banner.textContent = 'Memuat pengaturan website dari database...';
+    banner.classList.remove('hidden');
+  }
+  if (form) form.classList.add('opacity-60');
+
   try {
     const data = await apiFetch('/api/admin/site-settings');
     const s = data.settings;
+    if (banner) banner.classList.add('hidden');
+    if (form) form.classList.remove('opacity-60');
     if (!s) return;
     state.settings = s;
 
@@ -888,6 +993,14 @@ async function loadSettings() {
     if (badges.length === 0) addBadgeRow();
     else badges.forEach((b) => addBadgeRow(b.label, b.tone));
   } catch (err) {
+    if (form) form.classList.remove('opacity-60');
+    if (banner) {
+      banner.className = 'p-4 rounded-xl border border-rose-300 bg-rose-50 text-sm text-rose-950 flex flex-wrap items-center justify-between gap-3';
+      banner.innerHTML = `<span><strong>Gagal memuat pengaturan:</strong> ${esc(err.message)}</span>
+        <button type="button" id="btn-retry-settings" class="px-3.5 py-2 rounded-lg bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold touch-target">Muat Ulang</button>`;
+      banner.classList.remove('hidden');
+      document.getElementById('btn-retry-settings')?.addEventListener('click', loadSettings);
+    }
     showToast(err.message, 'error');
   }
 }
@@ -912,13 +1025,42 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
   document.getElementById('sidebar-backdrop').addEventListener('click', closeDrawer);
 
-  // Close modal buttons & Escape key
+  // Close modal buttons, backdrop click, confirm dialog & keyboard handlers (Escape + Focus Trap)
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
   });
+  ['modal-menu', 'modal-addons', 'modal-order', 'modal-confirm'].forEach((modalId) => {
+    const el = document.getElementById(modalId);
+    if (el) {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeModal(modalId);
+      });
+    }
+  });
+  document.getElementById('btn-confirm-cancel').addEventListener('click', () => {
+    closeModal('modal-confirm');
+  });
+  document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+    const resolve = confirmResolver;
+    confirmResolver = null;
+    const el = document.getElementById('modal-confirm');
+    el.classList.add('hidden');
+    if (activeOverlayEl === el) restoreOverlayFocus();
+    if (resolve) resolve(true);
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAllModals();
+    handleFocusTrapKeydown(e);
   });
+
+  // Quick filter shortcut dari kartu fokus "Perlu Konfirmasi WA Segera"
+  const btnFocusPending = document.getElementById('btn-focus-pending');
+  if (btnFocusPending) {
+    btnFocusPending.addEventListener('click', () => {
+      const targetBtn = document.querySelector('.order-filter-btn[data-status="pending"]');
+      if (targetBtn) targetBtn.click();
+    });
+  }
 
   // Logout
   document.getElementById('btn-logout').addEventListener('click', async () => {
