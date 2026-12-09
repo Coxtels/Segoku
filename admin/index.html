@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin Dapur - Segoku Catering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-culinary-surface text-culinary-dark font-sans antialiased min-h-screen">
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white border-b border-culinary-border px-4 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <img src="/assets/img/logo.svg" alt="Logo Segoku" class="w-9 h-9 rounded-lg object-contain shrink-0" />
+      <div class="truncate">
+        <span class="block font-extrabold text-sm text-culinary-dark leading-tight truncate">Admin Segoku</span>
+        <span id="mobile-section-label" class="block text-xs text-culinary-muted truncate">Pesanan Masuk</span>
+      </div>
+    </div>
+    <button
+      type="button"
+      id="btn-open-drawer"
+      aria-expanded="false"
+      aria-controls="admin-sidebar"
+      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-culinary-control bg-stone-50 text-xs font-bold text-culinary-dark hover:bg-stone-100 touch-target"
+    >
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <span>Menu</span>
+    </button>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-stone-900/50 lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Sidebar Navigation -->
+    <aside
+      id="admin-sidebar"
+      aria-label="Navigasi Admin"
+      class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 max-w-[82vw] bg-white border-r border-culinary-border flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200"
+    >
+      <div class="overflow-y-auto p-4 space-y-6">
+        <div class="flex items-center justify-between gap-2 px-2 pt-1">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="/assets/img/logo.svg" alt="Logo Segoku" class="w-10 h-10 rounded-lg object-contain shrink-0" />
+            <div class="min-w-0">
+              <span class="block font-extrabold text-base text-culinary-dark leading-tight truncate">Segoku Admin</span>
+              <span id="admin-identity-email" class="block text-xs text-culinary-muted truncate">Memuat sesi...</span>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="btn-close-drawer"
+            class="lg:hidden px-2.5 py-2 rounded-lg text-xs font-bold text-culinary-muted hover:text-culinary-dark touch-target"
+            aria-label="Tutup menu navigasi"
+          >
+            Tutup
+          </button>
+        </div>
+
+        <nav class="space-y-1" role="tablist" aria-orientation="vertical">
+          <button type="button" data-tab="orders" class="admin-nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-left transition-colors touch-target">
+            <span>Pesanan Masuk</span>
+            <span id="nav-pending-badge" class="hidden px-2 py-0.5 rounded-md text-xs font-extrabold bg-amber-100 text-amber-950">0</span>
+          </button>
+          <button type="button" data-tab="customers" class="admin-nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-left transition-colors touch-target">
+            <span>Data Pelanggan</span>
+          </button>
+          <button type="button" data-tab="menus" class="admin-nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-left transition-colors touch-target">
+            <span>Katalog Menu &amp; Add-ons</span>
+          </button>
+          <button type="button" data-tab="categories" class="admin-nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-left transition-colors touch-target">
+            <span>Kategori Menu</span>
+          </button>
+          <button type="button" data-tab="timeslots" class="admin-nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-left transition-colors touch-target">
+            <span>Jam Pengantaran</span>
+          </button>
+          <button type="button" data-tab="settings" class="admin-nav-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold text-left transition-colors touch-target">
+            <span>Pengaturan Web &amp; Hero</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-culinary-border space-y-2">
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg border border-culinary-control text-xs font-bold text-culinary-dark hover:bg-stone-50 transition-colors touch-target"
+        >
+          Lihat Landing Page
+        </a>
+        <button
+          type="button"
+          id="btn-logout"
+          class="w-full inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg bg-stone-100 hover:bg-rose-50 hover:text-rose-800 border border-culinary-control/60 text-xs font-bold text-culinary-dark transition-colors touch-target"
+        >
+          Keluar dari Admin
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-6xl">
+      <!-- Toast Banner -->
+      <div
+        id="admin-toast"
+        role="status"
+        aria-live="polite"
+        class="hidden fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-xl shadow-lg border text-sm font-semibold"
+      ></div>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 1: PESANAN MASUK (Default Primary Workspace)               -->
+      <!-- ================================================================== -->
+      <section id="tab-orders" class="admin-tab-panel space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Pesanan Masuk</h1>
+            <p class="text-sm text-culinary-muted mt-1">
+              Pantau pesanan otomatis dari kalkulator web, konfirmasi via WhatsApp, dan perbarui status produksi dapur.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-refresh-orders"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-culinary-control bg-white hover:bg-stone-50 text-xs font-bold text-culinary-dark touch-target"
+          >
+            Muat Ulang Data
+          </button>
+        </div>
+
+        <!-- Prioritas Operasional Harian (Menunggu Konfirmasi sebagai fokus utama, bukan 4 kartu setara) -->
+        <div id="orders-summary-strip" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <button
+            type="button"
+            id="btn-focus-pending"
+            class="lg:col-span-5 text-left bg-brand-50 border border-brand-700/60 hover:bg-brand-100/70 rounded-xl p-5 flex items-center justify-between gap-4 transition-colors touch-target"
+          >
+            <div>
+              <span class="block text-xs font-bold text-brand-900">Perlu Konfirmasi WA Segera</span>
+              <span class="block text-xs text-brand-800 mt-1">Klik untuk saring pesanan berstatus Menunggu Konfirmasi.</span>
+            </div>
+            <span id="stat-pending" class="text-3xl sm:text-4xl font-extrabold text-brand-900 shrink-0">-</span>
+          </button>
+
+          <div class="lg:col-span-7 bg-white border border-culinary-border rounded-xl p-4 sm:p-5 grid grid-cols-3 divide-x divide-culinary-border">
+            <div class="pr-3 sm:pr-4">
+              <span class="block text-xs font-semibold text-culinary-muted">DP / Dapur</span>
+              <span id="stat-active" class="block text-xl sm:text-2xl font-extrabold text-culinary-dark mt-1">-</span>
+            </div>
+            <div class="px-3 sm:px-4">
+              <span class="block text-xs font-semibold text-culinary-muted">Selesai</span>
+              <span id="stat-completed" class="block text-xl sm:text-2xl font-extrabold text-emerald-800 mt-1">-</span>
+            </div>
+            <div class="pl-3 sm:pl-4 min-w-0">
+              <span class="block text-xs font-semibold text-culinary-muted">Omzet Deal</span>
+              <span id="stat-revenue" class="block text-base sm:text-xl font-extrabold text-culinary-dark mt-1 truncate">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search -->
+        <div class="bg-white border border-culinary-border rounded-xl p-4 flex flex-col md:flex-row gap-3 md:items-center justify-between">
+          <div id="order-status-filters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-status="all" class="order-filter-btn px-3 py-2 rounded-lg text-xs font-bold bg-brand-700 text-white touch-target">Semua</button>
+            <button type="button" data-status="pending" class="order-filter-btn px-3 py-2 rounded-lg text-xs font-bold bg-stone-100 text-culinary-dark hover:bg-stone-200 touch-target">Menunggu Konfirmasi</button>
+            <button type="button" data-status="confirmed" class="order-filter-btn px-3 py-2 rounded-lg text-xs font-bold bg-stone-100 text-culinary-dark hover:bg-stone-200 touch-target">DP Dibayar</button>
+            <button type="button" data-status="processing" class="order-filter-btn px-3 py-2 rounded-lg text-xs font-bold bg-stone-100 text-culinary-dark hover:bg-stone-200 touch-target">Diproses Dapur</button>
+            <button type="button" data-status="completed" class="order-filter-btn px-3 py-2 rounded-lg text-xs font-bold bg-stone-100 text-culinary-dark hover:bg-stone-200 touch-target">Selesai</button>
+            <button type="button" data-status="cancelled" class="order-filter-btn px-3 py-2 rounded-lg text-xs font-bold bg-stone-100 text-culinary-dark hover:bg-stone-200 touch-target">Dibatalkan</button>
+          </div>
+          <div class="w-full md:w-72">
+            <label for="order-search-input" class="sr-only">Cari kode order, nama, atau nomor WA</label>
+            <input
+              type="search"
+              id="order-search-input"
+              placeholder="Cari kode order, nama, no. WA..."
+              class="w-full px-3.5 py-2 rounded-lg border border-culinary-control text-sm bg-white focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+            />
+          </div>
+        </div>
+
+        <!-- Orders List Container -->
+        <div id="orders-list-container" class="space-y-3" aria-live="polite">
+          <div class="bg-white border border-culinary-border rounded-xl p-8 text-center text-sm text-culinary-muted">
+            Memuat daftar pesanan masuk...
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 2: DATA PELANGGAN (ZERO-LOGIN CRM)                         -->
+      <!-- ================================================================== -->
+      <section id="tab-customers" class="admin-tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Data Pelanggan (CRM)</h1>
+            <p class="text-sm text-culinary-muted mt-1">
+              Terekam otomatis dari nomor WhatsApp pemesan tanpa mengharuskan pembeli membuat akun.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-refresh-customers"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-culinary-control bg-white hover:bg-stone-50 text-xs font-bold text-culinary-dark touch-target"
+          >
+            Muat Ulang Data
+          </button>
+        </div>
+
+        <div id="customers-container" class="bg-white border border-culinary-border rounded-xl overflow-hidden">
+          <div class="p-8 text-center text-sm text-culinary-muted">Memuat data pelanggan...</div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 3: KATALOG MENU & ADD-ONS                                  -->
+      <!-- ================================================================== -->
+      <section id="tab-menus" class="admin-tab-panel hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Katalog Menu &amp; Add-ons</h1>
+            <p class="text-sm text-culinary-muted mt-1">
+              Tambah paket katering, unggah foto menu, atur harga per pax, serta kelola opsi pelengkap (add-ons).
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-add-menu"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold touch-target"
+          >
+            + Tambah Paket Menu
+          </button>
+        </div>
+
+        <div id="menus-list-container" class="space-y-4">
+          <div class="bg-white border border-culinary-border rounded-xl p-8 text-center text-sm text-culinary-muted">
+            Memuat katalog menu...
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 4: KATEGORI MENU                                           -->
+      <!-- ================================================================== -->
+      <section id="tab-categories" class="admin-tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Kategori Menu</h1>
+          <p class="text-sm text-culinary-muted mt-1">
+            Atur tab filter kategori yang tampil di halaman katalog pembeli.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <form id="category-form" class="lg:col-span-5 bg-white border border-culinary-border rounded-xl p-5 space-y-4">
+            <h2 id="category-form-title" class="text-base font-extrabold text-culinary-dark">Tambah Kategori Baru</h2>
+            <input type="hidden" id="cat-id" />
+            <div>
+              <label for="cat-name" class="block text-xs font-bold text-culinary-dark mb-1">Nama Kategori *</label>
+              <input type="text" id="cat-name" required placeholder="Contoh: Tumpeng Mini" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+            </div>
+            <div>
+              <label for="cat-slug" class="block text-xs font-bold text-culinary-dark mb-1">Slug (opsional, otomatis jika kosong)</label>
+              <input type="text" id="cat-slug" placeholder="Contoh: tumpeng_mini" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="cat-sort" class="block text-xs font-bold text-culinary-dark mb-1">Urutan Tampil</label>
+                <input type="number" id="cat-sort" value="0" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+              <div class="flex items-end pb-1">
+                <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer touch-target">
+                  <input type="checkbox" id="cat-active" checked class="w-4 h-4 rounded text-brand-700" />
+                  <span>Aktif di Web</span>
+                </label>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="submit" class="px-4 py-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold touch-target">
+                Simpan Kategori
+              </button>
+              <button type="button" id="btn-cancel-cat" class="hidden px-4 py-2.5 rounded-lg border border-culinary-control text-sm font-bold text-culinary-dark hover:bg-stone-50 touch-target">
+                Batal
+              </button>
+            </div>
+          </form>
+
+          <div id="categories-list-container" class="lg:col-span-7 bg-white border border-culinary-border rounded-xl overflow-hidden">
+            <div class="p-6 text-center text-sm text-culinary-muted">Memuat daftar kategori...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 5: JAM PENGANTARAN (DELIVERY TIMESLOTS)                    -->
+      <!-- ================================================================== -->
+      <section id="tab-timeslots" class="admin-tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Slot Jam Pengantaran</h1>
+          <p class="text-sm text-culinary-muted mt-1">
+            Kelola opsi jam tiba pada kalkulator pesanan pembeli.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <form id="timeslot-form" class="lg:col-span-5 bg-white border border-culinary-border rounded-xl p-5 space-y-4">
+            <h2 id="timeslot-form-title" class="text-base font-extrabold text-culinary-dark">Tambah Slot Jam</h2>
+            <input type="hidden" id="slot-id" />
+            <div>
+              <label for="slot-label" class="block text-xs font-bold text-culinary-dark mb-1">Label Tampilan *</label>
+              <input type="text" id="slot-label" required placeholder="Contoh: 12.00 WIB (Makan Siang)" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="slot-time" class="block text-xs font-bold text-culinary-dark mb-1">Jam Tiba</label>
+                <input type="time" id="slot-time" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+              <div>
+                <label for="slot-sort" class="block text-xs font-bold text-culinary-dark mb-1">Urutan</label>
+                <input type="number" id="slot-sort" value="0" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer touch-target">
+                <input type="checkbox" id="slot-default" class="w-4 h-4 rounded text-brand-700" />
+                <span>Jadikan Pilihan Default</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer touch-target">
+                <input type="checkbox" id="slot-active" checked class="w-4 h-4 rounded text-brand-700" />
+                <span>Aktif</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="submit" class="px-4 py-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold touch-target">
+                Simpan Jadwal
+              </button>
+              <button type="button" id="btn-cancel-slot" class="hidden px-4 py-2.5 rounded-lg border border-culinary-control text-sm font-bold text-culinary-dark hover:bg-stone-50 touch-target">
+                Batal
+              </button>
+            </div>
+          </form>
+
+          <div id="timeslots-list-container" class="lg:col-span-7 bg-white border border-culinary-border rounded-xl overflow-hidden">
+            <div class="p-6 text-center text-sm text-culinary-muted">Memuat daftar jadwal...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 6: PENGATURAN WEB, HERO, WHATSAPP & KEAMANAN ADMIN         -->
+      <!-- ================================================================== -->
+      <section id="tab-settings" class="admin-tab-panel hidden space-y-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Pengaturan Web &amp; Hero</h1>
+          <p class="text-sm text-culinary-muted mt-1">
+            Ubah teks Hero, nomor WhatsApp tujuan pesanan, alamat dapur, jam operasional, dan label jaminan langsung tanpa menyentuh kode.
+          </p>
+        </div>
+
+        <div id="settings-status-banner" class="hidden p-4 rounded-xl border text-sm" role="status" aria-live="polite"></div>
+
+        <form id="settings-form" class="bg-white border border-culinary-border rounded-xl p-5 sm:p-6 space-y-6">
+          <div class="space-y-4">
+            <h2 class="text-base font-extrabold text-culinary-dark pb-2 border-b border-culinary-border">Identitas &amp; Kontak Resmi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="set-brand-name" class="block text-xs font-bold text-culinary-dark mb-1">Nama Brand *</label>
+                <input type="text" id="set-brand-name" required class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+              <div>
+                <label for="set-brand-tagline" class="block text-xs font-bold text-culinary-dark mb-1">Tagline Singkat</label>
+                <input type="text" id="set-brand-tagline" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+              <div>
+                <label for="set-whatsapp" class="block text-xs font-bold text-culinary-dark mb-1">Nomor WhatsApp Resmi * (awali 62 atau 08)</label>
+                <input type="tel" id="set-whatsapp" required placeholder="6281298765432" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+              <div>
+                <label for="set-hours" class="block text-xs font-bold text-culinary-dark mb-1">Jam Operasional</label>
+                <input type="text" id="set-hours" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+            </div>
+            <div>
+              <label for="set-address" class="block text-xs font-bold text-culinary-dark mb-1">Alamat Dapur Utama</label>
+              <textarea id="set-address" rows="2" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm"></textarea>
+            </div>
+            <div>
+              <label for="set-footer" class="block text-xs font-bold text-culinary-dark mb-1">Teks Footer Copyright</label>
+              <input type="text" id="set-footer" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <h2 class="text-base font-extrabold text-culinary-dark pb-2 border-b border-culinary-border">Konten Hero Section</h2>
+            <div>
+              <label for="set-headline" class="block text-xs font-bold text-culinary-dark mb-1">Judul Utama (Headline) *</label>
+              <input type="text" id="set-headline" required class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+            </div>
+            <div>
+              <label for="set-subheadline" class="block text-xs font-bold text-culinary-dark mb-1">Deskripsi Pendukung (Sub-headline)</label>
+              <textarea id="set-subheadline" rows="2" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm"></textarea>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="set-start-price" class="block text-xs font-bold text-culinary-dark mb-1">Sorotan 1: Harga Mulai</label>
+                <input type="text" id="set-start-price" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+              <div>
+                <label for="set-min-notice" class="block text-xs font-bold text-culinary-dark mb-1">Sorotan 2: Aturan Pesan</label>
+                <input type="text" id="set-min-notice" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+              <div>
+                <label for="set-delivery-promo" class="block text-xs font-bold text-culinary-dark mb-1">Sorotan 3: Info Ongkir</label>
+                <input type="text" id="set-delivery-promo" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="block text-xs font-bold text-culinary-dark">Trust Badges (Label Jaminan)</label>
+                <button type="button" id="btn-add-badge-row" class="text-xs font-bold text-brand-800 hover:underline py-1">
+                  + Tambah Badge
+                </button>
+              </div>
+              <div id="trust-badges-editor" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" id="btn-save-settings" class="px-5 py-3 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold touch-target">
+              Simpan Pengaturan Website
+            </button>
+          </div>
+        </form>
+
+        <!-- Ganti Kata Sandi Admin -->
+        <form id="password-form" class="bg-white border border-culinary-border rounded-xl p-5 sm:p-6 space-y-4 max-w-xl">
+          <h2 class="text-base font-extrabold text-culinary-dark pb-2 border-b border-culinary-border">Ganti Kata Sandi Admin</h2>
+          <div>
+            <label for="pwd-current" class="block text-xs font-bold text-culinary-dark mb-1">Kata Sandi Saat Ini *</label>
+            <input type="password" id="pwd-current" required class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+          </div>
+          <div>
+            <label for="pwd-new" class="block text-xs font-bold text-culinary-dark mb-1">Kata Sandi Baru * (minimal 8 karakter)</label>
+            <input type="password" id="pwd-new" required minlength="8" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold touch-target">
+            Perbarui Kata Sandi
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL: TAMBAH / EDIT MENU (dengan upload foto)                         -->
+  <!-- ====================================================================== -->
+  <div id="modal-menu" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60" role="dialog" aria-modal="true" aria-labelledby="modal-menu-title">
+    <div class="bg-white border border-culinary-border rounded-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-xl">
+      <div class="sticky top-0 bg-white border-b border-culinary-border px-6 py-4 flex items-center justify-between">
+        <h2 id="modal-menu-title" class="text-lg font-extrabold text-culinary-dark">Tambah Paket Menu</h2>
+        <button type="button" data-close-modal="modal-menu" class="px-3 py-1.5 rounded-lg text-xs font-bold text-culinary-muted hover:text-culinary-dark hover:bg-stone-100 touch-target">Tutup</button>
+      </div>
+      <form id="menu-form" class="p-6 space-y-4">
+        <input type="hidden" id="menu-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="menu-name" class="block text-xs font-bold text-culinary-dark mb-1">Nama Paket Menu *</label>
+            <input type="text" id="menu-name" required placeholder="Contoh: Nasi Uduk Ayam Bakar Komplit" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+          </div>
+          <div>
+            <label for="menu-category" class="block text-xs font-bold text-culinary-dark mb-1">Kategori *</label>
+            <select id="menu-category" required class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm bg-white touch-target"></select>
+          </div>
+          <div>
+            <label for="menu-price" class="block text-xs font-bold text-culinary-dark mb-1">Harga per Pax (Rp) *</label>
+            <input type="number" id="menu-price" required min="0" step="500" placeholder="28000" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+          </div>
+          <div>
+            <label for="menu-min-order" class="block text-xs font-bold text-culinary-dark mb-1">Minimal Order (Pax) *</label>
+            <input type="number" id="menu-min-order" required min="1" value="15" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+          </div>
+          <div>
+            <label for="menu-sort" class="block text-xs font-bold text-culinary-dark mb-1">Urutan Tampil</label>
+            <input type="number" id="menu-sort" value="0" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm touch-target" />
+          </div>
+        </div>
+
+        <div>
+          <label for="menu-description" class="block text-xs font-bold text-culinary-dark mb-1">Deskripsi Isi Paket *</label>
+          <textarea id="menu-description" required rows="3" placeholder="Jelaskan isi lauk, nasi, sambal, dan kelengkapannya..." class="w-full px-3 py-2 rounded-lg border border-culinary-control text-sm"></textarea>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-50 border border-culinary-border space-y-3">
+          <span class="block text-xs font-bold text-culinary-dark">Foto Menu (Unggah File atau URL Gambar)</span>
+          <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+            <img id="menu-image-preview" src="" alt="Pratinjau foto menu" class="hidden w-20 h-20 rounded-lg object-cover border border-culinary-border shrink-0" />
+            <div class="flex-1 space-y-2 w-full">
+              <input type="file" id="menu-image-file" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-culinary-muted file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-100 file:text-brand-900 hover:file:bg-brand-200" />
+              <input type="url" id="menu-image-url" placeholder="Atau tempel URL foto (https://...)" class="w-full px-3 py-2 rounded-lg border border-culinary-control text-xs bg-white touch-target" />
+            </div>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer touch-target">
+          <input type="checkbox" id="menu-active" checked class="w-4 h-4 rounded text-brand-700" />
+          <span>Tampilkan menu ini di katalog publik</span>
+        </label>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-culinary-border">
+          <button type="button" data-close-modal="modal-menu" class="px-4 py-2.5 rounded-lg border border-culinary-control text-sm font-bold text-culinary-dark hover:bg-stone-50 touch-target">Batal</button>
+          <button type="submit" id="btn-save-menu" class="px-5 py-2.5 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold touch-target">Simpan Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL: KELOLA ADD-ONS PER MENU                                         -->
+  <!-- ====================================================================== -->
+  <div id="modal-addons" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60" role="dialog" aria-modal="true" aria-labelledby="modal-addons-title">
+    <div class="bg-white border border-culinary-border rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-xl">
+      <div class="sticky top-0 bg-white border-b border-culinary-border px-6 py-4 flex items-center justify-between">
+        <div>
+          <h2 id="modal-addons-title" class="text-base font-extrabold text-culinary-dark">Kelola Add-ons</h2>
+          <p id="modal-addons-subtitle" class="text-xs text-culinary-muted"></p>
+        </div>
+        <button type="button" data-close-modal="modal-addons" class="px-3 py-1.5 rounded-lg text-xs font-bold text-culinary-muted hover:text-culinary-dark hover:bg-stone-100 touch-target">Tutup</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <form id="addon-form" class="p-4 rounded-xl bg-stone-50 border border-culinary-border space-y-3">
+          <input type="hidden" id="addon-menu-id" />
+          <span class="block text-xs font-bold text-culinary-dark">Tambah Opsi Add-on Baru</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="addon-name" required placeholder="Nama add-on (mis. Es Teh)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-culinary-control text-sm bg-white touch-target" />
+            <input type="number" id="addon-price" required min="0" step="500" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-culinary-control text-sm bg-white touch-target" />
+          </div>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold touch-target">
+            + Tambah Add-on
+          </button>
+        </form>
+
+        <div id="modal-addons-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL: DETAIL PESANAN & CATATAN INTERNAL DAPUR                         -->
+  <!-- ====================================================================== -->
+  <div id="modal-order" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60" role="dialog" aria-modal="true" aria-labelledby="modal-order-title">
+    <div class="bg-white border border-culinary-border rounded-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-xl">
+      <div class="sticky top-0 bg-white border-b border-culinary-border px-6 py-4 flex items-center justify-between">
+        <h2 id="modal-order-title" class="text-base font-extrabold text-culinary-dark">Detail Pesanan</h2>
+        <button type="button" data-close-modal="modal-order" class="px-3 py-1.5 rounded-lg text-xs font-bold text-culinary-muted hover:text-culinary-dark hover:bg-stone-100 touch-target">Tutup</button>
+      </div>
+      <div id="modal-order-body" class="p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL: KONFIRMASI AKSI HAPUS (Menggantikan window.confirm())           -->
+  <!-- ====================================================================== -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60" role="alertdialog" aria-modal="true" aria-labelledby="modal-confirm-title" aria-describedby="modal-confirm-desc">
+    <div class="bg-white border border-culinary-border rounded-2xl w-full max-w-md shadow-xl p-6 space-y-4">
+      <div class="space-y-1.5">
+        <h2 id="modal-confirm-title" class="text-base font-extrabold text-culinary-dark">Konfirmasi Hapus</h2>
+        <p id="modal-confirm-desc" class="text-sm text-culinary-muted"></p>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="btn-confirm-cancel" class="px-4 py-2.5 rounded-lg border border-culinary-control text-sm font-bold text-culinary-dark hover:bg-stone-50 touch-target">
+          Batal
+        </button>
+        <button type="button" id="btn-confirm-ok" class="px-4 py-2.5 rounded-lg bg-rose-800 hover:bg-rose-900 text-white text-sm font-bold touch-target">
+          Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/js/admin.js"></script>
+</body>
+</html>

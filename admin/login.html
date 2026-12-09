@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Admin Dapur - Segoku Catering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="min-h-screen bg-culinary-surface text-culinary-dark font-sans antialiased flex flex-col justify-between">
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md bg-white border border-culinary-border rounded-2xl shadow-sm p-6 sm:p-8">
+      <div class="flex items-center gap-3 mb-6">
+        <img
+          src="/assets/img/logo.svg"
+          alt="Logo Segoku Catering"
+          class="w-11 h-11 rounded-lg object-contain shrink-0"
+        />
+        <div>
+          <h1 class="text-xl font-extrabold text-culinary-dark leading-tight">
+            Admin Dapur Segoku
+          </h1>
+          <p class="text-xs font-medium text-culinary-muted">
+            Khusus pengelola katering. Pembeli tidak perlu login.
+          </p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="space-y-4" novalidate>
+        <div>
+          <label for="login-email" class="block text-sm font-bold text-culinary-dark mb-1.5">
+            Email Admin
+          </label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            autocomplete="email"
+            required
+            placeholder="email@domain.com"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+          />
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-sm font-bold text-culinary-dark mb-1.5">
+            Kata Sandi
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              autocomplete="current-password"
+              required
+              placeholder="Masukkan kata sandi admin"
+              class="w-full pl-3.5 pr-20 py-2.5 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+            />
+            <button
+              type="button"
+              id="toggle-password-btn"
+              class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1.5 text-xs font-bold text-culinary-muted hover:text-culinary-dark rounded-md"
+              aria-label="Tampilkan atau sembunyikan kata sandi"
+            >
+              Lihat
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="login-error-box"
+          class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold"
+          role="alert"
+        ></div>
+
+        <button
+          type="submit"
+          id="login-submit-btn"
+          class="w-full px-5 py-3 rounded-lg text-sm font-bold bg-brand-700 hover:bg-brand-800 text-white transition-colors touch-target"
+        >
+          Masuk ke Panel Admin
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-culinary-border flex items-center justify-between text-xs text-culinary-muted">
+        <a href="/" class="font-semibold text-brand-800 hover:underline py-2">
+          Kembali ke Halaman Utama
+        </a>
+        <span>Segoku Catering</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('admin-login-form');
+    const emailInput = document.getElementById('login-email');
+    const passwordInput = document.getElementById('login-password');
+    const toggleBtn = document.getElementById('toggle-password-btn');
+    const errorBox = document.getElementById('login-error-box');
+    const submitBtn = document.getElementById('login-submit-btn');
+
+    toggleBtn.addEventListener('click', () => {
+      const showing = passwordInput.type === 'text';
+      passwordInput.type = showing ? 'password' : 'text';
+      toggleBtn.textContent = showing ? 'Lihat' : 'Tutup';
+    });
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.remove('hidden');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      if (!email || !password) {
+        showError('Mohon isi email dan kata sandi admin terlebih dahulu.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Memverifikasi...';
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Gagal masuk. Periksa kembali email dan kata sandi.');
+        }
+        window.location.href = '/admin';
+      } catch (err) {
+        showError(err.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk ke Panel Admin';
+      }
+    });
+  </script>
+</body>
+</html>

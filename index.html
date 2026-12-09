@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Segoku Catering - Katering Nasi Box, Prasmanan, & Snack Box</title>
-  <meta name="description" content="Katering profesional untuk kebutuhan makan kantor, syukuran, dan hajatan keluarga. Porsi pas, rasa otentik nusantara, dan tiba tepat waktu.">
+  <meta name="description" content="Katering nasi box, snack box, dan prasmanan dari dapur Segoku untuk rapat kantor, syukuran, dan hajatan keluarga. Harga jelas per pax, langsung pesan via WhatsApp.">
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -22,18 +22,18 @@
 
   <!-- Header & Navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-culinary-border">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[4.5rem] py-3 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
         <img
           src="assets/img/logo.svg"
           alt="Logo Segoku Catering"
-          class="w-10 h-10 rounded-lg object-contain shadow-xs shrink-0"
+          class="w-10 h-10 rounded-lg object-contain shrink-0"
         />
         <div>
-          <span class="block font-extrabold text-lg text-culinary-dark leading-tight group-hover:text-brand-700 transition-colors">
-            Segoku
+          <span id="brand-name-header" class="block font-extrabold text-lg text-culinary-dark leading-tight group-hover:text-brand-700 transition-colors">
+            Segoku Catering
           </span>
-          <span class="block text-xs font-medium text-culinary-muted">
+          <span id="brand-tagline-header" class="block text-xs font-medium text-culinary-muted">
             Katering Rumahan & Kantor
           </span>
         </div>
@@ -65,7 +65,7 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-3xl">
           <!-- Trust Badges (Halal, Higienis, Tepat Waktu) -->
-          <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-5">
+          <div id="hero-trust-badges" class="flex flex-wrap items-center gap-2 sm:gap-3 mb-5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">
               <svg class="w-3.5 h-3.5 text-emerald-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -90,11 +90,11 @@
             </span>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-culinary-dark tracking-tight leading-[1.18] mb-4">
+          <h1 id="hero-headline" class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-culinary-dark tracking-tight leading-[1.18] mb-4">
             Katering Lezat, Porsi Pas, Siap Antar untuk Rapat Kantor & Acara Keluarga
           </h1>
 
-          <p class="text-base sm:text-lg text-culinary-muted leading-relaxed mb-8 max-w-2xl">
+          <p id="hero-subheadline" class="text-base sm:text-lg text-culinary-muted leading-relaxed mb-8 max-w-2xl">
             Dari nasi box rapat mendadak, snack box arisan, hingga prasmanan syukuran. Dimasak langsung dari bahan segar di hari pengantaran tanpa kompromi rasa.
           </p>
 
@@ -107,10 +107,17 @@
             </a>
             <a
               href="#katalog"
-              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-base font-bold bg-white hover:bg-stone-50 text-culinary-dark border border-culinary-border shadow-xs transition-colors text-center touch-target"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-base font-bold bg-white hover:bg-stone-50 text-culinary-dark border border-culinary-control transition-colors text-center touch-target"
             >
               Lihat Daftar Menu
             </a>
+          </div>
+
+          <!-- Tiga Poin Sorotan Dinamis -->
+          <div class="mt-8 pt-6 border-t border-culinary-border/80 flex flex-wrap items-center gap-y-2 text-xs sm:text-sm font-semibold text-culinary-dark">
+            <span id="hero-starting-price" class="pr-4 sm:pr-5">Mulai Rp 15.000</span>
+            <span id="hero-min-order" class="sm:border-l sm:border-culinary-control/60 sm:pl-5 pr-4 sm:pr-5">Pesan Minimal H-1</span>
+            <span id="hero-delivery-promo" class="sm:border-l sm:border-culinary-control/60 sm:pl-5">Free Ongkir untuk pesanan &gt; 50 pax</span>
           </div>
 
         </div>
@@ -123,19 +130,19 @@
         <!-- Section Title & Filter Tabs -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-700 block mb-1">Pilihan Dapur Kami</span>
+            <span class="text-xs font-bold text-brand-700 block mb-1">Menu Harian Dapur Segoku</span>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Katalog Menu Siap Pesan</h2>
-            <p class="text-sm text-culinary-muted mt-1">Pilih paket menu favorit Anda untuk langsung masuk ke kalkulator pesanan.</p>
+            <p class="text-sm text-culinary-muted mt-1">Pilih paket yang sesuai acara Anda, lalu atur jumlah porsi langsung di kalkulator.</p>
           </div>
 
           <!-- Category Pill Buttons -->
-          <div class="flex items-center gap-1.5 p-1 bg-stone-100/90 rounded-xl border border-culinary-border overflow-x-auto max-w-full" role="tablist" aria-label="Filter Kategori Menu">
+          <div id="category-tabs-container" class="flex items-center gap-1.5 p-1 bg-stone-100/90 rounded-xl border border-culinary-control/60 overflow-x-auto max-w-full" role="tablist" aria-label="Filter Kategori Menu">
             <button
               type="button"
               role="tab"
               aria-selected="true"
               data-category="all"
-              class="category-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-700 text-white shadow-xs touch-target"
+              class="category-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-700 text-white touch-target"
             >
               Semua Menu
             </button>
@@ -169,11 +176,26 @@
           </div>
         </div>
 
+        <!-- API Error State Banner (Hidden unless fetch fails) -->
+        <div id="catalog-error-banner" class="hidden mb-6 p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="alert">
+          <div class="text-sm">
+            <p class="font-bold">Gagal memuat katalog terbaru dari server.</p>
+            <p class="text-xs text-rose-900 mt-0.5">Saat ini ditampilkan data cadangan. Klik muat ulang untuk menyinkronkan harga dan menu terbaru.</p>
+          </div>
+          <button
+            type="button"
+            id="btn-retry-catalog"
+            class="px-4 py-2 rounded-lg bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold shrink-0 touch-target"
+          >
+            Coba Muat Ulang
+          </button>
+        </div>
+
         <!-- Dynamic Menu Cards Container (Populated via JS) -->
         <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
           <!-- Loading skeleton state -->
           <div class="col-span-full py-16 text-center text-culinary-muted">
-            <div class="inline-block w-8 h-8 border-3 border-brand-700 border-t-transparent rounded-full animate-spin mb-3"></div>
+            <div class="inline-block w-8 h-8 border-4 border-brand-700 border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div>
             <p class="text-sm font-medium">Memuat katalog menu...</p>
           </div>
         </div>
@@ -200,14 +222,14 @@
     <section id="kalkulator" class="py-14 md:py-20 border-b border-culinary-border bg-stone-50/60">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 block mb-1">Simulasi Biaya Transparan</span>
+          <span class="text-xs font-bold text-brand-700 block mb-1">Hitung Porsi &amp; Harga Langsung</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Kalkulator Pesanan Katering</h2>
-          <p class="text-sm text-culinary-muted mt-2">Sesuaikan paket, jumlah pax, dan menu tambahan. Dapatkan estimasi total biaya seketika dan kirim langsung ke WhatsApp admin.</p>
+          <p class="text-sm text-culinary-muted mt-2">Pilih paket, jumlah pax, dan pelengkap. Total biaya langsung terhitung dan siap dikirim ke WhatsApp dapur tanpa perlu daftar akun.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Form Configuration (Left side, 7 cols) -->
-          <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-2xl border border-culinary-border shadow-xs space-y-6">
+          <div class="lg:col-span-7 bg-white p-6 sm:p-7 rounded-2xl border border-culinary-border space-y-6">
             <h3 class="text-lg font-bold text-culinary-dark pb-3 border-b border-culinary-border flex items-center gap-2">
               <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-900 text-xs font-extrabold flex items-center justify-center">1</span>
               Rincian Kebutuhan Acara
@@ -220,7 +242,7 @@
               </label>
               <select
                 id="select-menu"
-                class="w-full px-3.5 py-2.5 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target transition-colors"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target transition-colors"
               >
                 <!-- Dynamically populated from JS -->
               </select>
@@ -242,7 +264,7 @@
                   type="button"
                   id="btn-decrease-pax"
                   aria-label="Kurangi 5 pax"
-                  class="px-3.5 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3.5 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   -5
                 </button>
@@ -250,7 +272,7 @@
                   type="button"
                   id="btn-minus-one"
                   aria-label="Kurangi 1 pax"
-                  class="px-3 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   -1
                 </button>
@@ -260,13 +282,13 @@
                   min="15"
                   step="1"
                   value="25"
-                  class="flex-1 text-center font-bold text-lg px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                  class="flex-1 text-center font-bold text-lg px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                 />
                 <button
                   type="button"
                   id="btn-plus-one"
                   aria-label="Tambah 1 pax"
-                  class="px-3 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   +1
                 </button>
@@ -274,7 +296,7 @@
                   type="button"
                   id="btn-increase-pax"
                   aria-label="Tambah 5 pax"
-                  class="px-3.5 py-2 rounded-lg border border-culinary-border bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
+                  class="px-3.5 py-2 rounded-lg border border-culinary-control bg-stone-100 hover:bg-stone-200 text-culinary-dark font-extrabold text-base touch-target transition-colors"
                 >
                   +5
                 </button>
@@ -305,7 +327,37 @@
 
             <!-- Delivery Details -->
             <div class="pt-4 border-t border-culinary-border space-y-4">
-              <h4 class="text-sm font-bold text-culinary-dark">Jadwal & Lokasi Pengantaran</h4>
+              <h4 class="text-sm font-bold text-culinary-dark">Data Pemesan, Jadwal & Lokasi Pengantaran</h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="input-customer-name" class="block text-xs font-bold text-culinary-dark mb-1">
+                    Nama Pemesan / Instansi <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="input-customer-name"
+                    autocomplete="name"
+                    placeholder="Contoh: Nama Anda atau nama kantor"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="input-customer-phone" class="block text-xs font-bold text-culinary-dark mb-1">
+                    Nomor WhatsApp Aktif <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="input-customer-phone"
+                    autocomplete="tel"
+                    placeholder="Contoh: 081234567890"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    required
+                  />
+                  <span class="block text-[11px] text-culinary-muted mt-1">Tanpa perlu bikin akun, hanya untuk konfirmasi pesanan.</span>
+                </div>
+              </div>
               
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -315,7 +367,7 @@
                   <input
                     type="date"
                     id="input-date"
-                    class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                     required
                   />
                   <span class="block text-[11px] text-culinary-muted mt-1">Disarankan pemesanan minimal H-1.</span>
@@ -326,7 +378,7 @@
                   </label>
                   <select
                     id="input-time"
-                    class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
+                    class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm font-medium focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                   >
                     <option value="07.00 WIB (Sarapan)">07.00 WIB (Sarapan)</option>
                     <option value="09.30 WIB (Coffee Break Pagi)">09.30 WIB (Coffee Break Pagi)</option>
@@ -346,7 +398,7 @@
                   id="input-address"
                   rows="2"
                   placeholder="Nama gedung/kantor/perumahan, lantai, jalan, nomor, dan patokan..."
-                  class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
+                  class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
                 ></textarea>
               </div>
 
@@ -358,7 +410,7 @@
                   type="text"
                   id="input-notes"
                   placeholder="Misal: Sambal tolong dipisah, sendok dan tisu dibuat 2 paket"
-                  class="w-full px-3 py-2 rounded-lg border border-culinary-border bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700"
+                  class="w-full px-3 py-2 rounded-lg border border-culinary-control bg-white text-culinary-dark text-sm focus:border-brand-700 focus:ring-1 focus:ring-brand-700 touch-target"
                 />
               </div>
             </div>
@@ -393,7 +445,7 @@
 
             <!-- Grand Total Highlight -->
             <div class="p-4 rounded-xl bg-brand-50 border border-brand-200">
-              <span class="block text-xs font-bold text-brand-800 uppercase tracking-wide">Estimasi Total Biaya</span>
+              <span class="block text-xs font-bold text-brand-800">Estimasi Total Biaya</span>
               <div id="summary-grand-total" class="text-2xl sm:text-3xl font-extrabold text-brand-900 mt-0.5">
                 Rp 0
               </div>
@@ -423,91 +475,98 @@
               <p class="text-[11px] text-center text-culinary-muted mt-2">
                 Pesan terformat otomatis tanpa perlu mengetik ulang rincian pesanan.
               </p>
+              <div id="order-feedback-box" class="hidden mt-3 p-3.5 rounded-xl text-xs" role="status" aria-live="polite"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Panduan Pemesanan & Jaminan Layanan (Honest Content, No Slop) -->
+    <!-- 4. Panduan Pemesanan & Jaminan Dapur (Tata Letak Editorial Asimetris) -->
     <section id="panduan" class="py-14 md:py-20 border-b border-culinary-border">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-12">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 block mb-1">Kemudahan Layanan</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight">Proses Pemesanan Praktis</h2>
-          <p class="text-sm text-culinary-muted mt-2">Kami mengutamakan alur kerja yang ringkas agar kebutuhan konsumsi acara Anda selesai dalam hitungan menit.</p>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="text-xs font-bold text-brand-700 block">Alur dari Dapur ke Meja Acara</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-culinary-dark tracking-tight leading-snug">
+              Dari Pilih Paket sampai Makanan Tiba di Lokasi
+            </h2>
+            <p class="text-sm text-culinary-muted leading-relaxed">
+              Tanpa formulir panjang atau pendaftaran akun. Pesanan Anda langsung tercatat dengan kode pesanan resmi dan diteruskan ke WhatsApp tim dapur.
+            </p>
+            <div class="pt-2">
+              <a
+                href="#kalkulator"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-bold bg-white hover:bg-stone-50 text-culinary-dark border border-culinary-control transition-colors touch-target"
+              >
+                Mulai Hitung Porsi Sekarang
+              </a>
+            </div>
+          </div>
+
+          <ol class="lg:col-span-7 divide-y divide-culinary-border border-t border-b border-culinary-border bg-white rounded-2xl px-6 sm:px-8">
+            <li class="py-5 sm:py-6 flex items-start gap-4">
+              <span class="text-sm font-extrabold text-brand-800 bg-brand-100 px-2.5 py-1 rounded-md shrink-0">01</span>
+              <div>
+                <h3 class="text-base font-bold text-culinary-dark">Tentukan Paket, Pax, dan Jadwal Tiba</h3>
+                <p class="text-sm text-culinary-muted leading-relaxed mt-1">
+                  Pilih menu dan tambahan di kalkulator. Harga per pax hingga total biaya terhitung langsung sesuai jumlah porsi acara Anda.
+                </p>
+              </div>
+            </li>
+            <li class="py-5 sm:py-6 flex items-start gap-4">
+              <span class="text-sm font-extrabold text-brand-800 bg-brand-100 px-2.5 py-1 rounded-md shrink-0">02</span>
+              <div>
+                <h3 class="text-base font-bold text-culinary-dark">Kirim ke WhatsApp &amp; Kunci Jadwal Dapur</h3>
+                <p class="text-sm text-culinary-muted leading-relaxed mt-1">
+                  Pesan WhatsApp terisi otomatis lengkap dengan kode pesanan. Admin mengecek kuota dapur dan mengirimkan invoice DP 50%.
+                </p>
+              </div>
+            </li>
+            <li class="py-5 sm:py-6 flex items-start gap-4">
+              <span class="text-sm font-extrabold text-brand-800 bg-brand-100 px-2.5 py-1 rounded-md shrink-0">03</span>
+              <div>
+                <h3 class="text-base font-bold text-culinary-dark">Dimasak Pagi Hari &amp; Diantar Kurir Internal</h3>
+                <p class="text-sm text-culinary-muted leading-relaxed mt-1">
+                  Seluruh lauk dimasak segar pada hari pengantaran, dikemas rapi, lalu dikirim agar tiba 30 menit sebelum jam santap.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
 
-        <!-- 3 Alur Pemesanan Nyata -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          <div class="p-6 rounded-2xl bg-white border border-culinary-border">
-            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-900 font-extrabold flex items-center justify-center mb-4">
-              01
-            </div>
-            <h3 class="text-base font-bold text-culinary-dark mb-2">Pilih & Hitung Porsi</h3>
-            <p class="text-sm text-culinary-muted leading-relaxed">
-              Tentukan paket menu dan masukkan jumlah pax di kalkulator. Sistem otomatis menghitung total biaya secara transparan.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-white border border-culinary-border">
-            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-900 font-extrabold flex items-center justify-center mb-4">
-              02
-            </div>
-            <h3 class="text-base font-bold text-culinary-dark mb-2">Konfirmasi ke WhatsApp</h3>
-            <p class="text-sm text-culinary-muted leading-relaxed">
-              Klik tombol pesan WhatsApp untuk mengirim format data pesanan lengkap. Tim kami langsung mengecek jadwal dapur dan merilis invoice DP.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-white border border-culinary-border">
-            <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-900 font-extrabold flex items-center justify-center mb-4">
-              03
-            </div>
-            <h3 class="text-base font-bold text-culinary-dark mb-2">Masak Fresh & Antar</h3>
-            <p class="text-sm text-culinary-muted leading-relaxed">
-              Makanan dimasak segar di hari acara dan diantar langsung oleh kurir internal 30 menit sebelum jadwal santap Anda.
-            </p>
-          </div>
-        </div>
-
-        <!-- Komitmen Layanan Dapur -->
+        <!-- Komitmen Dapur Segoku (Asimetris: Pernyataan Utama + 3 Garansi) -->
         <div class="bg-brand-900 text-white p-7 sm:p-10 rounded-2xl">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <div class="flex items-center gap-2 mb-2">
-                <svg class="w-5 h-5 text-brand-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-                <h4 class="font-bold text-base text-white">Bahan Pilihan & Bersertifikat</h4>
-              </div>
-              <p class="text-xs text-brand-100/90 leading-relaxed">
-                Seluruh daging, ayam, dan bumbu dapur dibeli segar dari suplier terpercaya dengan sertifikat halal resmi.
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-2.5">
+              <span class="text-xs font-bold text-brand-200 block">Standar Dapur Segoku</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                Dimasak segar di hari acara, bukan makanan hangat ulang.
+              </h3>
+              <p class="text-xs sm:text-sm text-brand-100/90 leading-relaxed">
+                Setiap pesanan diproses sesuai jadwal santap Anda agar rasa, aroma, dan ketepatan waktu tetap terjaga.
               </p>
             </div>
 
-            <div>
-              <div class="flex items-center gap-2 mb-2">
-                <svg class="w-5 h-5 text-brand-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <h4 class="font-bold text-base text-white">Garansi Tiba Tepat Waktu</h4>
+            <div class="lg:col-span-7 divide-y divide-brand-800">
+              <div class="pb-4 sm:pb-5">
+                <h4 class="font-bold text-sm sm:text-base text-white">Bahan Segar &amp; Bersertifikat Halal</h4>
+                <p class="text-xs sm:text-sm text-brand-100/90 leading-relaxed mt-1">
+                  Daging, ayam, sayuran, dan bumbu dibeli segar dari pemasok bersertifikat halal resmi sebelum jam masak.
+                </p>
               </div>
-              <p class="text-xs text-brand-100/90 leading-relaxed">
-                Pengantaran dipersiapkan dengan estimasi tiba di lokasi minimal 30 menit sebelum acara Anda dimulai.
-              </p>
-            </div>
-
-            <div>
-              <div class="flex items-center gap-2 mb-2">
-                <svg class="w-5 h-5 text-brand-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                </svg>
-                <h4 class="font-bold text-base text-white">Pembayaran Fleksibel</h4>
+              <div class="py-4 sm:py-5">
+                <h4 class="font-bold text-sm sm:text-base text-white">Target Tiba 30 Menit Lebih Awal</h4>
+                <p class="text-xs sm:text-sm text-brand-100/90 leading-relaxed mt-1">
+                  Pengantaran dijadwalkan tiba sebelum acara dimulai sehingga panitia punya waktu menata konsumsi dengan tenang.
+                </p>
               </div>
-              <p class="text-xs text-brand-100/90 leading-relaxed">
-                Uang muka (DP) 50% untuk lock jadwal dapur, pelunasan dapat dilakukan setelah pesanan tiba di lokasi.
-              </p>
+              <div class="pt-4 sm:pt-5">
+                <h4 class="font-bold text-sm sm:text-base text-white">DP 50% di Awal, Pelunasan Saat Tiba</h4>
+                <p class="text-xs sm:text-sm text-brand-100/90 leading-relaxed mt-1">
+                  Cukup uang muka 50% untuk mengunci slot dapur; sisa pembayaran dapat dilunasi setelah pesanan sampai di lokasi.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -519,10 +578,10 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white p-7 sm:p-10 rounded-2xl border border-culinary-border">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-700 block mb-1">Hubungi Dapur</span>
-            <h2 class="text-2xl font-extrabold text-culinary-dark mb-3">Butuh Konsultasi Menu Khusus?</h2>
+            <span class="text-xs font-bold text-brand-700 block mb-1">Pesan Kustom &amp; Rombongan Besar</span>
+            <h2 class="text-2xl font-extrabold text-culinary-dark mb-3">Acara di Atas 100 Pax atau Menu Khusus?</h2>
             <p class="text-sm text-culinary-muted leading-relaxed mb-6">
-              Untuk pesanan kustom di atas 100 pax, menu prasmanan khusus hajatan, atau permintaan tester makanan untuk kantor, silakan kontak langsung tim dapur kami.
+              Untuk pesanan kustom di atas 100 pax, susunan prasmanan khusus hajatan, atau permintaan tester makanan kantor, hubungi langsung tim dapur kami.
             </p>
             
             <div class="space-y-3 text-sm text-culinary-dark">
@@ -533,7 +592,7 @@
                 </svg>
                 <div>
                   <span class="font-bold block">Lokasi Dapur Utama:</span>
-                  <span class="text-culinary-muted text-xs">Jl. Tebet Raya No. 45, Tebet Timur, Jakarta Selatan 12820</span>
+                  <span id="contact-address" class="text-culinary-muted text-xs">Jl. Tebet Raya No. 45, Tebet Timur, Jakarta Selatan 12820</span>
                 </div>
               </div>
 
@@ -543,7 +602,7 @@
                 </svg>
                 <div>
                   <span class="font-bold block">Jam Operasional Layanan:</span>
-                  <span class="text-culinary-muted text-xs">Setiap Hari: 06.00 - 20.00 WIB (Penerimaan pesanan online & konsultasi)</span>
+                  <span id="contact-operational-hours" class="text-culinary-muted text-xs">Setiap Hari: 06.00 - 20.00 WIB</span>
                 </div>
               </div>
             </div>
@@ -555,7 +614,8 @@
               Nomor resmi katering untuk konfirmasi pesanan, invoice resmi, dan tanya jawab menu:
             </p>
             <a
-              href="https://wa.me/6281298765432?text=Halo%20Pawon%20Selera,%20saya%20ingin%20tanya%20info%20katering"
+              id="contact-wa-link"
+              href="https://wa.me/6281298765432?text=Halo%20Segoku%20Catering,%20saya%20ingin%20tanya%20info%20katering"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-lg text-sm font-bold bg-wa hover:bg-wa-hover text-white transition-colors touch-target"
@@ -568,10 +628,10 @@
                      m0 18.232c-1.574 0-3.05-.443-4.306-1.212l-.309-.189-3.203.84.855-3.123-.207-.33c-.846-1.347-1.329-2.937-1.329-4.638 0-4.544 3.696-8.24 8.24-8.24 4.545 0 8.24 3.696 8.24 8.24 0 4.545-3.695 8.24-8.24 8.24z"
                 />
               </svg>
-              Chat WhatsApp: 0812-9876-5432
+              <span id="contact-wa-label">Chat WhatsApp: 0812-9876-5432</span>
             </a>
             <span class="block text-[11px] text-center text-culinary-muted mt-2">
-              [Nomor WhatsApp contoh, dapat dikonfigurasi pada kode sumber]
+              Respon cepat pada jam operasional dapur kami.
             </span>
           </div>
         </div>
@@ -582,7 +642,7 @@
   <!-- Clean Footer -->
   <footer class="border-t border-culinary-border bg-white py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-culinary-muted">
-      <div>
+      <div id="footer-copyright">
         <span class="font-bold text-culinary-dark">Segoku Catering</span> &copy; 2026. Melayani kebutuhan katering kantor & hajatan.
       </div>
       <div class="flex items-center gap-6">
@@ -606,7 +666,7 @@
       </div>
       <a
         href="#kalkulator"
-        class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white shadow-xs touch-target transition-colors"
+        class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-xs font-bold bg-brand-700 hover:bg-brand-800 text-white touch-target transition-colors"
       >
         Lanjut Pesan
       </a>
