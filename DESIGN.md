@@ -25,12 +25,14 @@
 - **Primary Brand Color:** Terracotta Amber `#b45309` (`brand-700`, kontras teks putih `5.02:1`), hover `#92400e` (`7.09:1`), tint `#fffbeb` / `#fef3c7` (merepresentasikan warna rempah & masakan nusantara).
 - **Single Action Accent:** WhatsApp Emerald `#047857` (`5.48:1`), dipakai khusus pada tombol aksi pengiriman atau tindak lanjut ke WhatsApp.
 
-## Typography (R-06)
+## Typography & Iconography (R-04, R-06)
 - **Typeface:** `Plus Jakarta Sans` (karakter ramah, geometris bersih, dan memiliki keterbacaan angka Rupiah yang tegas pada kalkulator harga).
-- **Scale:** Hirarki berat (`font-extrabold` untuk judul & harga total, `font-bold` untuk label kontrol, `font-medium`/`regular` untuk deskripsi).
+- **Scale & Kickers:** Hirarki berat (`font-extrabold` untuk judul & harga total, `font-bold` untuk label kontrol, `font-medium`/`regular` untuk deskripsi). Label pembuka section memakai kalimat biasa (*sentence case*) tanpa uppercase berjarak lebar agar terasa hangat dan tidak kaku.
+- **Icons:** Ikon SVG garis 2px-2.5px hanya dipakai pada tempat yang memberi sinyal langsung (jaminan halal/higienis/tepat waktu pada trust badges, lokasi & jam dapur, serta ikon WhatsApp pada tombol kirim), dan tetap konsisten antara render awal HTML dan render dinamis dari API.
 
-## Layout, Elevation & Interactive Decisions (R-12, R-31)
+## Layout, Elevation & Interactive Decisions (R-05, R-12, R-14, R-31)
 - **Landing Page tanpa tombol Login:** Sengaja memakai pola Guest Checkout (Zero-Login CRM) agar pembeli langsung menghitung dan memesan via WhatsApp tanpa hambatan pendaftaran akun.
+- **Section Rhythm:** Katalog memakai grid kartu berfoto, kalkulator memakai split 7:5 dengan ringkasan sticky, panduan memakai editorial 2 kolom (pengantar kiri + daftar langkah terurut kanan), dan standar dapur memakai panel kontras hangat asimetris (pernyataan utama + 3 jaminan berpemisah garis).
 - **Elevation:** Sebagian besar kartu duduk rata (`border`) agar tenang; hanya kartu ringkasan kalkulator (`shadow-md`) dan dialog modal (`shadow-xl`) yang diberi bayangan untuk menandai lapisan aktif.
 - **Admin Focal Point:** Pada halaman Pesanan Masuk, kartu **Menunggu Konfirmasi** diberi bobot visual paling dominan karena merupakan tindakan paling mendesak bagi pengelola dapur setiap hari.
 - **Accessibility:** Fokus keyboard (`:focus-visible` 2px `#b45309`), target sentuh minimal `44px`, focus trap + pengembalian fokus pada semua modal/drawer, serta dialog konfirmasi internal menggantikan `window.confirm()`.
